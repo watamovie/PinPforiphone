@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video PiP Player</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Video PiP Player</h1>
+        <p>動画ファイルを選択して、Picture in Pictureで再生します。</p>
+        <input type="file" id="videoInput" accept="video/*">
+
+        <div class="video-wrapper">
+            <!-- playsinline is important for iOS to allow inline playback and PiP transition -->
+            <video id="videoPlayer" controls playsinline></video>
+        </div>
+
+        <button id="pipButton" disabled>Enter Picture in Picture</button>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

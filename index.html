@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video PiP Player</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>ローカル動画 PiP プレイヤー</h1>
+
+        <div class="upload-section">
+            <label for="videoInput" class="custom-file-upload">
+                動画を選択 (Select Video)
+            </label>
+            <input type="file" id="videoInput" accept="video/*">
+        </div>
+
+        <div class="video-container" style="display:none;" id="videoContainer">
+            <video id="videoPlayer" controls playsinline>
+                Your browser does not support the video tag.
+            </video>
+
+            <button id="pipButton" class="action-btn">
+                Picture in Picture (PiP)
+            </button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

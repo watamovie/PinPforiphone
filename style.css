@@ -50,3 +50,29 @@ button:disabled {
 input[type="file"] {
     margin-bottom: 20px;
 }
+
+.drop-zone {
+    border: 2px dashed #007aff;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 10px 0;
+    color: #007aff;
+    background-color: #f9f9f9;
+    transition: background-color 0.3s;
+    display: none; /* Hidden by default, shown via JS if supported/needed or always shown? Let's show it */
+    display: block;
+}
+
+.drop-zone.dragover {
+    background-color: #e0efff;
+}
+
+.help-section {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #666;
+    background: #fff3cd;
+    border: 1px solid #ffeeba;
+    padding: 10px;
+    border-radius: 8px;
+}

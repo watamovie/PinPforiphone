@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PinP for iPhone</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <div class="container">
+        <h1>Video Player</h1>
+        <input type="file" id="fileInput" accept="video/*">
+        <div class="video-wrapper">
+            <video id="videoPlayer" controls playsinline></video>
+        </div>
+        <div id="dropZone" class="drop-zone">
+            <p>Drag & Drop Video Here<br><small>or use the file picker above</small></p>
+        </div>
+        <button id="pipButton" disabled>Picture-in-Picture</button>
+
+        <div class="help-section">
+            <p><strong>iOS User Note:</strong> Direct sharing from the Files app is not currently supported by iOS. Please open this app first and select your video file.</p>
+        </div>
+
+        <div id="status"></div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

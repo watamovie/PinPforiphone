@@ -2,6 +2,9 @@ const videoPlayer = document.getElementById('videoPlayer');
 const fileInput = document.getElementById('fileInput');
 const pipButton = document.getElementById('pipButton');
 const statusDiv = document.getElementById('status');
+const decreaseSpeedBtn = document.getElementById('decreaseSpeed');
+const increaseSpeedBtn = document.getElementById('increaseSpeed');
+const speedSelect = document.getElementById('speedSelect');
 const DB_NAME = 'shared-media-db';
 const STORE_NAME = 'media-files';
 
@@ -173,3 +176,65 @@ pipButton.addEventListener('click', async () => {
 if (!videoPlayer.requestPictureInPicture && !videoPlayer.webkitSetPresentationMode) {
     pipButton.style.display = 'none';
 }
+
+// Playback Speed Logic
+const MIN_SPEED = 0.1;
+const MAX_SPEED = 16.0;
+
+function updateSpeed(newSpeed) {
+    // Clamp values
+    if (newSpeed < MIN_SPEED) newSpeed = MIN_SPEED;
+    if (newSpeed > MAX_SPEED) newSpeed = MAX_SPEED;
+
+    // Round to 1 decimal place to avoid floating point errors
+    newSpeed = Math.round(newSpeed * 10) / 10;
+
+    videoPlayer.playbackRate = newSpeed;
+
+    // Sync Select
+    const speedStr = newSpeed.toFixed(1); // "1.0"
+
+    // Check if this value exists in options
+    let optionExists = false;
+    for (let i = 0; i < speedSelect.options.length; i++) {
+        if (speedSelect.options[i].value === speedStr) {
+            speedSelect.selectedIndex = i;
+            optionExists = true;
+            break;
+        }
+    }
+
+    // Hybrid Logic: If custom value, add it
+    if (!optionExists) {
+        // Remove any previously added temporary options (logic: if it has class 'temp-option')
+        // Actually, simpler: we just append. If we switch away, we can clean up?
+        // Let's implement cleanup: remove all options that are not in the original preset list IF they are not selected.
+        // But simpler: just add the new one.
+        const newOption = document.createElement('option');
+        newOption.value = speedStr;
+        newOption.textContent = `${speedStr}x`;
+        newOption.classList.add('temp-option');
+        speedSelect.appendChild(newOption);
+        speedSelect.value = speedStr;
+    }
+
+    // Clean up old temp options that are not selected
+    // Convert to array to iterate safely while removing
+    Array.from(speedSelect.options).forEach(opt => {
+        if (opt.classList.contains('temp-option') && opt.value !== speedStr) {
+            opt.remove();
+        }
+    });
+}
+
+decreaseSpeedBtn.addEventListener('click', () => {
+    updateSpeed(videoPlayer.playbackRate - 0.1);
+});
+
+increaseSpeedBtn.addEventListener('click', () => {
+    updateSpeed(videoPlayer.playbackRate + 0.1);
+});
+
+speedSelect.addEventListener('change', (e) => {
+    updateSpeed(parseFloat(e.target.value));
+});

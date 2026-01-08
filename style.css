@@ -5,7 +5,7 @@ body {
     background-color: #f0f0f0;
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start; /* Changed from center to allow scrolling */
     min-height: 100vh;
 }
 
@@ -17,11 +17,16 @@ body {
     width: 100%;
     max-width: 600px;
     text-align: center;
+    margin-bottom: 40px; /* Space for scrolling */
 }
 
 .video-wrapper {
     margin: 20px 0;
     width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: white;
 }
 
 video {
@@ -47,6 +52,10 @@ button:disabled {
     cursor: not-allowed;
 }
 
+.controls-section {
+    margin-bottom: 20px;
+}
+
 .speed-controls {
     display: flex;
     justify-content: center;
@@ -56,11 +65,11 @@ button:disabled {
 }
 
 .speed-controls button {
-    margin-top: 0; /* Override generic button margin */
+    margin-top: 0;
     padding: 10px 20px;
     font-size: 20px;
     line-height: 1;
-    width: 50px; /* Fixed width for alignment */
+    width: 50px;
 }
 
 .select-wrapper {
@@ -70,7 +79,7 @@ button:disabled {
 
 #speedSelect {
     appearance: none;
-    -webkit-appearance: none; /* For iOS */
+    -webkit-appearance: none;
     background-color: #fff;
     border: 1px solid #ccc;
     padding: 10px 30px 10px 15px;
@@ -82,7 +91,6 @@ button:disabled {
     min-width: 80px;
 }
 
-/* Custom arrow for the select */
 .select-wrapper::after {
     content: '▼';
     font-size: 12px;
@@ -94,8 +102,40 @@ button:disabled {
     pointer-events: none;
 }
 
+.settings-section {
+    text-align: left;
+    margin: 10px 0 20px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.settings-section summary {
+    cursor: pointer;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.settings-options {
+    padding-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.setting-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.input-section {
+    margin: 20px 0;
+}
+
 input[type="file"] {
-    margin-bottom: 20px;
+    margin-bottom: 10px;
+    width: 100%;
 }
 
 .drop-zone {
@@ -106,12 +146,77 @@ input[type="file"] {
     color: #007aff;
     background-color: #f9f9f9;
     transition: background-color 0.3s;
-    display: none; /* Hidden by default, shown via JS if supported/needed or always shown? Let's show it */
     display: block;
 }
 
 .drop-zone.dragover {
     background-color: #e0efff;
+}
+
+/* Playlist Styles */
+.playlist-section {
+    text-align: left;
+    margin-top: 20px;
+}
+
+.playlist-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #eee;
+    margin-bottom: 10px;
+}
+
+.playlist-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.playlist-item {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    background: #fff;
+    border-bottom: 1px solid #eee;
+    gap: 10px;
+    user-select: none;
+}
+
+.playlist-item.playing {
+    background-color: #e0efff;
+    font-weight: bold;
+    border-left: 4px solid #007aff;
+}
+
+.playlist-item.dragging {
+    opacity: 0.5;
+    background: #f0f0f0;
+}
+
+.drag-handle {
+    cursor: move;
+    font-size: 20px;
+    color: #999;
+    padding: 0 5px;
+    touch-action: none; /* Important for touch dragging */
+}
+
+.track-info {
+    flex-grow: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.remove-btn {
+    background: none;
+    color: #ff3b30;
+    border: none;
+    padding: 5px 10px;
+    margin: 0;
+    font-size: 14px;
 }
 
 .help-section {
@@ -122,4 +227,10 @@ input[type="file"] {
     border: 1px solid #ffeeba;
     padding: 10px;
     border-radius: 8px;
+}
+
+#status {
+    margin-top: 10px;
+    font-size: 0.9em;
+    color: #555;
 }

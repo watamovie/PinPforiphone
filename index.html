@@ -10,34 +10,70 @@
 <body>
     <div class="container">
         <h1>Video Player</h1>
-        <input type="file" id="fileInput" accept="video/*">
+
         <div class="video-wrapper">
             <video id="videoPlayer" controls playsinline></video>
         </div>
 
-        <div class="speed-controls">
-            <button id="decreaseSpeed" aria-label="Decrease Speed">-</button>
-            <div class="select-wrapper">
-                <select id="speedSelect">
-                    <option value="0.5">0.5x</option>
-                    <option value="1.0" selected>1.0x</option>
-                    <option value="1.25">1.25x</option>
-                    <option value="2.0">2.0x</option>
-                    <option value="2.25">2.25x</option>
-                    <option value="2.5">2.5x</option>
-                    <option value="2.75">2.75x</option>
-                    <option value="3.0">3.0x</option>
-                    <option value="3.25">3.25x</option>
-                    <option value="3.5">3.5x</option>
-                </select>
+        <div class="controls-section">
+            <div class="speed-controls">
+                <button id="decreaseSpeed" aria-label="Decrease Speed">-</button>
+                <div class="select-wrapper">
+                    <select id="speedSelect">
+                        <option value="0.5">0.5x</option>
+                        <option value="1.0" selected>1.0x</option>
+                        <option value="1.25">1.25x</option>
+                        <option value="2.0">2.0x</option>
+                        <option value="2.25">2.25x</option>
+                        <option value="2.5">2.5x</option>
+                        <option value="2.75">2.75x</option>
+                        <option value="3.0">3.0x</option>
+                        <option value="3.25">3.25x</option>
+                        <option value="3.5">3.5x</option>
+                    </select>
+                </div>
+                <button id="increaseSpeed" aria-label="Increase Speed">+</button>
             </div>
-            <button id="increaseSpeed" aria-label="Increase Speed">+</button>
+
+            <button id="pipButton" disabled>Picture-in-Picture</button>
         </div>
 
-        <div id="dropZone" class="drop-zone">
-            <p>Drag & Drop Video Here<br><small>or use the file picker above</small></p>
+        <div class="settings-section">
+            <details>
+                <summary>Settings</summary>
+                <div class="settings-options">
+                    <label class="setting-item">
+                        <input type="checkbox" id="autoPlayToggle" checked>
+                        <span>Auto-Play Next</span>
+                    </label>
+                    <div class="setting-item">
+                        <span>Loop Mode:</span>
+                        <select id="loopSelect">
+                            <option value="none">No Loop</option>
+                            <option value="all">Loop All</option>
+                            <option value="one">Loop One</option>
+                        </select>
+                    </div>
+                </div>
+            </details>
         </div>
-        <button id="pipButton" disabled>Picture-in-Picture</button>
+
+        <div class="input-section">
+            <input type="file" id="fileInput" accept="video/*" multiple>
+            <div id="dropZone" class="drop-zone">
+                <p>Drag & Drop Videos Here<br><small>or use the file picker above</small></p>
+            </div>
+        </div>
+
+        <div class="playlist-section">
+            <div class="playlist-header">
+                <h3>Queue</h3>
+                <span id="queueCount">0 videos</span>
+            </div>
+            <ul id="playlist" class="playlist-list">
+                <!-- Playlist items will be added here -->
+            </ul>
+        </div>
 
         <div class="help-section">
             <p><strong>iOS User Note:</strong> Direct sharing from the Files app is not currently supported by iOS. Please open this app first and select your video file.</p>
